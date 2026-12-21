@@ -60,7 +60,7 @@ class TrafficLight:
     def update(self):
         self.timer += 1
         if self.timer > 120:
-            self.state = "red" if self.state == "green" else "green"P
+            self.state = "red" if self.state == "green" else "green"
             self.timer = 0
 
     def draw(self):
@@ -233,7 +233,7 @@ class Car:
             self.wait = 0
 
      
-          if self.auto and self.wait > 120:
+        if self.auto and self.wait > 120:
           start = nearest_node(self.x, self.y)
           end = random.choice(list(nodes.keys()))
           new_path = astar(start, end, cars)
@@ -243,8 +243,7 @@ class Car:
               self.index = 0
 
           self.wait = 0
-
-         elif self.auto and self.wait > 30:
+        elif self.auto and self.wait > 30:
           start = nearest_node(self.x, self.y)
           end = self.path[-1]
 
@@ -258,10 +257,10 @@ class Car:
 
         target = self.path[self.index + 1]
 
-         if not self.can_move(target):
+        if not self.can_move(target):
             return
 
-         tx, ty = nodes[target]["pos"]
+        tx, ty = nodes[target]["pos"]
 
         dx = tx - self.x
         dy = ty - self.y
