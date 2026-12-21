@@ -254,7 +254,10 @@ class Car:
               self.index = 0
 
           self.wait = 0
+        if self.index >= len(self.path) - 1:
+            return
 
+        target = self.path[self.index + 1]
         target = self.path[self.index + 1]
 
         if not self.can_move(target):
