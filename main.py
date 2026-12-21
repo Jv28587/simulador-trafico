@@ -11,6 +11,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Tráfico Inteligente FINAL SIN ATASCOS")
 
 font = pygame.font.SysFont("arial", 16)
+clock = pygame.time.Clock()
 
 current_path = os.path.dirname(__file__)
 image_path = os.path.join(current_path, "ciudad.png")
@@ -59,7 +60,7 @@ class TrafficLight:
     def update(self):
         self.timer += 1
         if self.timer > 120:
-            self.state = "red" if self.state == "green" else "green"
+            self.state = "red" if self.state == "green" else "green"P
             self.timer = 0
 
     def draw(self):
@@ -232,36 +233,35 @@ class Car:
             self.wait = 0
 
      
-        if self.auto and self.wait > 30:
-            start = nearest_node(self.x, self.y)
-            end = self.path[-1]
+          if self.auto and self.wait > 120:
+          start = nearest_node(self.x, self.y)
+          end = random.choice(list(nodes.keys()))
+          new_path = astar(start, end, cars)
 
-            new_path = astar(start, end, cars)
+          if new_path:
+              self.path = new_path
+              self.index = 0
 
-            if new_path:
-                self.path = new_path
-                self.index = 0
+          self.wait = 0
 
-            self.wait = 0
+         elif self.auto and self.wait > 30:
+          start = nearest_node(self.x, self.y)
+          end = self.path[-1]
 
-      
-        if self.auto and self.wait > 120:
-            start = nearest_node(self.x, self.y)
-            end = random.choice(list(nodes.keys()))
-            new_path = astar(start, end, cars)
+          new_path = astar(start, end, cars)
 
-            if new_path:
-                self.path = new_path
-                self.index = 0
+          if new_path:
+              self.path = new_path
+              self.index = 0
 
-            self.wait = 0
+          self.wait = 0
 
         target = self.path[self.index + 1]
 
-        if not self.can_move(target):
+         if not self.can_move(target):
             return
 
-        tx, ty = nodes[target]["pos"]
+         tx, ty = nodes[target]["pos"]
 
         dx = tx - self.x
         dy = ty - self.y
@@ -360,5 +360,5 @@ while running:
                 car.set_path(path)
 
     pygame.display.flip()
-
+    clock.tick(60) 
 pygame.quit()
